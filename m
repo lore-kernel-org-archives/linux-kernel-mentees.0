@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421317;
-	b=1RZpkqGtNDXBAY711eDJPxSjMKw2TIc5qswTBqLod4OH7WS6c6GIwijeoERuwtHbr3pF
-	 B8b9iCCobc/yiThZiRc9x2m58jgAtNiyeL0qjL5vhvbu6S0TRdGtRU7Czggjfwke+rE8b
-	 dJyPuZMOL3AOutjyqQ1EnxUTjsBGZpSSWwS7MWWzlTNQKDuvbOGBpfSJiieSyckul4t+p
-	 rsYv7VolkzeTB0vH5riMN1w7Rlu4c8ySuJh3EcdrgCLLffyoudlYyr/cVDGwZfYEsrEsX
-	 /xHbOuC7ZNS71dpT4t23fP44zNRe3DjeQK6FE5DvQ6RtkwN2ku6WCxxkFrficpvY2qA==
+	t=1797421333;
+	b=4/EgbHNBR9wsCif7URWN/7FZt25p9YZ9XlU9dmzS6vh03tVqheYfCjL9081NBxuO8JF7
+	 f9c7HthNTPlY3nZA/dqjOxv3dB+56Hc9wuXdL20dZjLkSH8rPvEyvS91+E7Xq6BwQQAwj
+	 SuUv3t5ZeOp78fohBeVCE1sIW3lpKXx2HwacZb7dJLlsQMKwFKnEPveceC8/mUqXm5aDX
+	 Fc7qlvGyT9KwvRBSLw4CCg6hcTjDSziWsMpBZTi2HQPVPhEjqVrqVlTMIKVl8vVFft3Sg
+	 q5RLGxR8aL3N3PoeYaVLd8AOloQb1qyka7xz+NHWK9G3GAFnDOqv7556WOdQbN1pd7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
-	b=H5prn+TYbWI3SnXFm1AqgR38JnIH3tx1uShLO4hZb0akUmPRFFEMVNG0WL6erNMJj2lV
-	 gscwuHLBirGUYdz12lfpePlbLFRD1gv636Pwu47u9oUJ7lWWKSDBhiKUu9kHt4zGre+YJ
-	 PqrTMk3/JDBOrzURGa21lJEn+dZf4g6IjgoAj7RcbeECqebWjH5IfGmY+tMMH1d96pN9L
-	 zydZWOz808OIl6JYlMY7sklAqf99hfgXnzeqHvJrvrMMbiVVkaoK1O9iHwaMBbQC18SGI
-	 9AH+ku2pm/BY4thjJe0ReaohU1sLJqIT8u7zg0CEYI+pI/K82pV2aFnopf3LSNvp41g==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VIo2Ty6x4CNnWYViEKt4jnkHPCzH8B4faWA/c/mc12w=;
+	b=AHFMFO2T2KZXUH9z0G4w6VZrSYHDDdakPvu0cD7McJlJyC2jjuz6nQUBxlvRDxpjiGTo
+	 BxfL3PDJ2/tj6+SI7IDjPnK4fXsuCQveUuejisO2wioboUdRkbZVM3bicst72r/vyqzgP
+	 uhLhupMrxUG/X+UBfIK9QgosyBYa8uLMv2qk78nEO8GFXmv+kYq1GHXOXVHrBm321juqN
+	 U/KSjxFlaJK9y9/M3slWK6MBl+TrxC7XZwcCovGs3TpeL3u60v6UMDdWdfWhliAgqq2yX
+	 HcEsHLD78kO368lakfkHToja0LgLSkJHvKZDhxZfr/IKRGmRw3VjYwRL5tI48H8J01g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnb7WXw0;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBH2OSix;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDB0606A31D
-	for <linux-kernel-mentees@lists.linux.dev>; Wed, 16 Dec 2026 11:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDB0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4707606A31D
+	for <linux-kernel-mentees@lists.linux.dev>; Wed, 16 Dec 2026 11:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4707606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnb7WXw0
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so588293a12.0
-        for <linux-kernel-mentees@lists.linux.dev>; Wed, 16 Dec 2026 03:41:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBH2OSix
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1165137a91.2
+        for <linux-kernel-mentees@lists.linux.dev>; Wed, 16 Dec 2026 03:42:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797421317; x=1798026117; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
-        b=jnb7WXw0TAj+oifsRiaPNEy8qyuUOWOKKACR+R6HwzReg0wCxbSq7mhivSdOAX+ci/
-         TQ3lpwK8wc2osgSWUl6MgWepGgMCVhQTNnsNIO3roV0hIWku3np/9iEQ+oxfngrNgtm9
-         kKg/xAKdT/QQ034+oYZ1mIinmrBHgLmCmcFz3LcNnYDvHlleFAvKOAof1Tor8RW/MvRK
-         4aADdqHxSCkudQTVON7dwjldPpzka29C6gAM+c+Dj6dbUdx0VLn80v71Aaq5qxOun1Bh
-         R2pFPghS1fUbCWzmiKuHWrZ7FaP8prJpRMx462ONewxKMrzfORctok8J9tBDNSYz+ENb
-         RTCw==
+        d=gmail.com; s=20260707; t=1797421332; x=1798026132; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VIo2Ty6x4CNnWYViEKt4jnkHPCzH8B4faWA/c/mc12w=;
+        b=RBH2OSixodLeNGjM7seYQjfoXcugYUU0UAjxe4gdXKTl/odpsqpPFi+a8HorBIAiwU
+         3Afvoc8wG0D3Fr7RfiGO9L0Zr5i8qqdlZW7c/Iu30HGFckdefOq6ABjAZ7rsvs/z2Br6
+         yQF8O4udHHFZsf2vaHoy4oGGSETtjlGsOYwZCzL9Hdi3YG5Hx2uiQa+bc1Vdp5WhsS3a
+         WJtGbPyfjkYIFuTXW0O3GUs+j53mtffHeuMWaga5DN0KdwjfoQVVqafV5U4937szKBqM
+         h7GBtzScUE2Aukge+xz+ASSBgrNh/XGKD/AVd+UIFst1n8mVQdJLyrNYETOxDylgjcQz
+         VqaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421317; x=1798026117;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797421332; x=1798026132;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3XiPv68pqToqa5Jqqp7wFiK+SNyMPwbroSERWz2xQdY=;
-        b=gShGWWdHSS+R4p4KVvIYPd/tSH5w5Fh8CNEQX0GIkpjV280uEZ3dIlwPSf6N/v6uZX
-         u5Fd3YtLhe1CaT3whbIvuPmjBQ7Qo3g2rpwHn8bRkuR+7zcpgx7vC2v8V5anbmH2R7sV
-         jU9bT8dOo9PawJKlwXIkTRtRuyZcc2cgyVneGhx0FKNR+d2B5hIebXALbQkpF87liX/w
-         jaObmZok65ofYIcDjZjSgVuxpKbdwwWbinPHHdSfCCp1CZ8Jmtl7gEI7ffuTRgDYDiiW
-         EHmdOWsTgxFmq3J70dWUjwXLSo0GDsg4ALHxX2uLy8v34HlMki7VMxUd8BFKbeeTZcZp
-         VWIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCY7p9Hyyl1FwKnxk34bsSn8yBRrvxiKZ2aDfxYhSQQsA/T+/1PYVnkIiCIE2TznJ6YbfFxX46rzg2a+1SLz+/swaHng==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFMbg9UgAz3Ups6YgugDvcfoscbvYKzohM2YoX/MKD44CYT3pWx
-	UK1woikbKX2Dhgs99Zo7zNF/64930LTPcBUiscksIo96LAI73AQo+wWl
-X-Gm-Gg: AZFdTZfc6z04MtKJAZfo5CQZNBBpnIFsqCZaqPstfdj7Q/guWNu+ri6O3cQJLcSbD4I
-	e81v94WBcdqgKCwnD8A5RkFUHZGO0zgPt3S0hkJ0UnnEDg5O7knOnmhQPjDlrmr6pDd0o1uoLj9
-	ERIFA0jkgsOYRDw/LaEpSS8frkeI97eCT7bCDfE6FeQb1bGAkPyrYaXmvKxt1pJ/qyEDvEk+Nan
-	PGCX74KjteImGT8dEnFc9k3Xk1+09TGHLic2VfN6+R+X9/IR0VkzVZTtmK6uEu99sw9JuXvqcgs
-	YKzaD4qoRNy2jwiJhKuxBUji+3bUg3DoVEwD+iVWgQIKST4FSucKaR3ViuIkpZpsj7Qht6Xz45J
-	iKDVtQTjqiWCBO4VRFdt7DSLda1p59R2Xec5l1OXFdLocETUYpa7C/QTnanraUIdWtAjPLDubsI
-	xFBF4ZFU6+23B6CbHDqAz8c6sE01+cIU/x9PgGMlGXtUJ5oBtFtmloFL4aMOgnQbYPn2aKcnZwe
-	ZXuFwpl+gDMGUIQemh9BT9W1mc0XFohkxVo83BT2Tt9cB79hof6lxQT4gnczC/nRkCFMW93FxrM
-	O8l7MG8mHDjWg1gTInbcCg+k+CGvxCiHfxNDJMy1Va9ZVwa20e23pUGZ7Ogr+2lRfFEC5ED95DC
-	HsmaXcYfnAhfwGzpwPmBsMF9VGzUYra4XTx+2PIUvnE7y
-X-Received: by 2002:a05:6a20:e290:b0:3f9:9114:8029 with SMTP id adf61e73a8af0-42831cd2ddbmr2200294637.90.1797421316207;
-        Wed, 16 Dec 2026 03:41:56 -0800 (PST)
+        bh=VIo2Ty6x4CNnWYViEKt4jnkHPCzH8B4faWA/c/mc12w=;
+        b=f+DqEYn1zTywWG3Eq373XRxPwohFfRts/30Gna3SSaWjQi3bx7KnsjFCeMCMRqrnGB
+         gd+n+8DeJPO11jZNOD47Dkn4JHT5r/FSIxGW7lxBXdxwkKPj34/EPbUp8e9p2l+Lcb0W
+         T+JgKAiMqMKCY/l2lcZXWcYrFC9nUANa33uJJX0kTShaTmzgVjho4gV9VzooFiuNeq12
+         iTBS/46bNFvLZErS2qNjacCehfwhuolbGsK1hJY24xFMCmwiBTRYiE53mC+Kb0X1CIJ8
+         pwqGPVPTU/sZeaYQZ4QVZWDeflzUgxDNW4ck++zMh9PLuzSEKr7RVR0Q4qxH5j5eyfev
+         OdKg==
+X-Forwarded-Encrypted: i=1; AL+hErEu8Q7CZVCWxWwdc4WfyBsC9KlQlnSyKXDwFqXjCgUObSQyYa3UYbQRlXtuOZbAWvvCAKqvjaSjTsqMbXcZZOMmuFxS4Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGJHHfQn1+1UJMlTTg0teFM8pzTDIVtCsYlQgSkrf9bjWakqiaL
+	IS8BkJW1iaR+ZKiZeDj1gOGrKjd2v7eeCFVjLhPxoKNAPYSlMYeFl6eQ
+X-Gm-Gg: AZFdTZc9QkKLTVyGEcWlsQchQU/SqwxjorI7OuikVTMpF4+6d7QMJL8mWrU/Q1KuO/N
+	rLxis9xOXccchcDvsBKvzw57JAmBRd2SPV2Li58HyJb6GG/7XFmiIxFWCIjQ+ryASc8uzonY86x
+	PGnvgM5snBCn7QoZ8PBp1V+az+50aZ4ihkFBLp0JrzlRLM19v0hVk0PEpsS+lfj8ezQjfGYLuVT
+	i6h4qBJJbDfLrM/10OuJ6UPwmAmA+PViE+XpBIpWM0Nfk065HwKtgRHeg/ZefyLKg3Gk/cxhi70
+	oe+B3c/u2GjrLMzcCR4nicR4JsJO0LKjKnqlIZVEEtnDSyxvW8a3LdUynUpJ4m4mg1dDXyXMd/b
+	64F3qdzJhz8ZZpZENEyEuZRof5z+NMm/HUksiRMLZA2A+z4UGVgSMsN4qvUvJEEsML70y33caLN
+	Vs3zgvUWOl0biyRmg3orF75vyKC+3LXxMAmOasMUaWcyDUswwiYCR4p/ar0fs5iv0EFvCWIx7ZN
+	OFOsQ7ChK7QJh8I8w6Obx2BIiWYlybE8xGeqlY+dVopZ/DKPsH9pIlluLshCeo4QnWgv43MgkrH
+	QEpTl3H+uAmyoUcPMgfogUsp4kvfX9wPTIJQI/fTGWXbgtlNOFTA4dwTRayHyBnVhgFtgWEJ2JZ
+	VRdxdo/h20C+O8gMOWTW1P/98cZkB5LyWup/HP4Er+LQ=
+X-Received: by 2002:a17:90b:2544:b0:3b3:b417:607d with SMTP id 98e67ed59e1d1-3b94602e684mr2363446a91.18.1797421331924;
+        Wed, 16 Dec 2026 03:42:11 -0800 (PST)
 Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b60asm2530184a12.25.2026.12.16.03.41.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm9715067a91.3.2026.12.16.03.42.07
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:41:55 -0800 (PST)
-Message-ID: <8d07873c-d164-49f1-bac4-5c3a543e7bcd@gmail.com>
-Date: Wed, 16 Dec 2026 18:41:49 +0700
+        Wed, 16 Dec 2026 03:42:11 -0800 (PST)
+Message-ID: <6e266823-66ea-4f9f-b6af-1c3cef0c36c2@gmail.com>
+Date: Wed, 16 Dec 2026 18:42:06 +0700
 X-Mailing-List: linux-kernel-mentees@lists.linux.dev
 List-Id: <linux-kernel-mentees.lists.linux.dev>
 List-Post: <mailto:linux-kernel-mentees@lists.linux.dev>
@@ -92,7 +94,7 @@ List-Owner: <mailto:linux-kernel-mentees+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] crypto: sun8i-ce - enable hardware hash padding on H616
+Subject: Re: [PATCH] crypto: sun8i-ce - fix comments for struct ce_variant
 To: clabbe.montjoie@gmail.com, herbert@gondor.apana.org.au,
  davem@davemloft.net, wens@kernel.org, jernej.skrabec@gmail.com,
  samuel@sholland.org
@@ -100,249 +102,39 @@ Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
  linux-kernel-mentees@lists.linux.dev, shuah@kernel.org,
  skhan@linuxfoundation.org, me@brighamcampbell.com, jkoolstra@xs4all.nl
-References: <20261209143912.241803-1-woradorn.laon@gmail.com>
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+References: <20261209165942.245898-1-woradorn.laon@gmail.com>
 Content-Language: en-US
-In-Reply-To: <20261209143912.241803-1-woradorn.laon@gmail.com>
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <20261209165942.245898-1-woradorn.laon@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 9/12/2569 BE 21:39, Woradorn Laodhanadhaworn wrote:
-> Allwinner H616 crypto engine supports hardware hash padding, which avoids
-> CPU software padding. This also allows the driver to utilize all MAX_SG (8)
-> source scatterlist entries instead of MAX_SG - 1 (7).
-> 
-> Tested on Allwinner H616 with CONFIG_CRYPTO_SELFTESTS and DMA_API_DEBUG
-> enabled.
+On 9/12/2569 BE 23:59, Woradorn Laodhanadhaworn wrote:
+> Update the document block for struct ce_variant to match the current
+> struct definition.
 > 
 > Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 > ---
->  .../crypto/allwinner/sun8i-ce/sun8i-ce-core.c |  1 +
->  .../crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 92 +++++++++++++------
->  drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h  | 13 ++-
->  3 files changed, 75 insertions(+), 31 deletions(-)
+>  drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> index 21762bd408e5..2e180479230e 100644
-> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> @@ -99,6 +99,7 @@ static const struct ce_variant ce_h616_variant = {
->  	.hash_t_dlen_in_bits = true,
->  	.trng_t_dlen_in_bytes = true,
->  	.needs_word_addresses = true,
-> +	.hash_hardware_padding = true,
->  	.ce_clks = {
->  		{ "bus", 0, 200000000 },
->  		{ "mod", 300000000, 0 },
-> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-> index d01594353d9a..08499d1a4acb 100644
-> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-> @@ -201,8 +201,10 @@ static bool sun8i_ce_hash_need_fallback(struct ahash_request *areq)
->  	struct ahash_alg *alg = __crypto_ahash_alg(tfm->base.__crt_alg);
->  	struct sun8i_ce_alg_template *algt;
->  	struct scatterlist *sg;
-> +	int max_sg;
->  
->  	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
-> +	max_sg = algt->ce->variant->hash_hardware_padding ? MAX_SG : MAX_SG - 1;
->  
->  	if (areq->nbytes == 0) {
->  		if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
-> @@ -210,8 +212,8 @@ static bool sun8i_ce_hash_need_fallback(struct ahash_request *areq)
->  
->  		return true;
->  	}
-> -	/* we need to reserve one SG for padding one */
-> -	if (sg_nents_for_len(areq->src, areq->nbytes) > MAX_SG - 1) {
-> +	/* Without hardware padding we need to reserve one SG for padding one */
-> +	if (sg_nents_for_len(areq->src, areq->nbytes) > max_sg) {
->  		if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
->  			algt->stat_fb_maxsg++;
->  
-> @@ -326,9 +328,11 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
->  	u32 common;
->  	u64 byte_count;
->  	__le32 *bf;
-> +	__le64 *total_length;
->  	int j, i, todo;
->  	u64 bs;
->  	int digestsize;
-> +	bool hardware_padding;
->  
->  	algt = container_of(alg, struct sun8i_ce_alg_template, alg.hash.base);
->  	ce = algt->ce;
-> @@ -341,6 +345,9 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
->  		digestsize = SHA512_DIGEST_SIZE;
->  
->  	bf = (__le32 *)rctx->pad;
-> +	total_length = rctx->total_length;
-> +
-> +	hardware_padding = ce->variant->hash_hardware_padding;
->  
->  	if (IS_ENABLED(CONFIG_CRYPTO_DEV_SUN8I_CE_DEBUG))
->  		algt->stat_req++;
-> @@ -352,6 +359,10 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
->  	cet->t_id = cpu_to_le32(rctx->flow);
->  	common = ce->variant->alg_hash[algt->ce_algo_id];
->  	common |= CE_COMM_INT;
-> +
-> +	if (hardware_padding)
-> +		common |= CE_COMM_HASH_LAST;
-> +
->  	cet->t_common_ctl = cpu_to_le32(common);
->  
->  	cet->t_sym_ctl = 0;
-> @@ -392,34 +403,50 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
->  	byte_count = areq->nbytes;
->  	j = 0;
->  
-> -	switch (algt->ce_algo_id) {
-> -	case CE_ID_HASH_MD5:
-> -		j = hash_pad(bf, 2 * bs, j, byte_count, true, bs);
-> -		break;
-> -	case CE_ID_HASH_SHA1:
-> -	case CE_ID_HASH_SHA224:
-> -	case CE_ID_HASH_SHA256:
-> -		j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> -		break;
-> -	case CE_ID_HASH_SHA384:
-> -	case CE_ID_HASH_SHA512:
-> -		j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> -		break;
-> -	}
-> -	if (!j) {
-> -		err = -EINVAL;
-> -		goto err_unmap_result;
-> -	}
-> +	if (hardware_padding) {
-> +		total_length[0] = cpu_to_le64(byte_count << 3);
-> +		total_length[1] = 0;
-> +
-> +		/* 64-bit length for 64-bytes blocks, 128-bit for 128-byte blocks */
-> +		rctx->total_length_len = bs / 8;
-> +		rctx->addr_total_length = dma_map_single(ce->dev, total_length,
-> +			rctx->total_length_len, DMA_TO_DEVICE);
-> +		if (dma_mapping_error(ce->dev, rctx->addr_total_length)) {
-> +			dev_err(ce->dev, "DMA map total length\n");
-> +			err = -EINVAL;
-> +			goto err_unmap_result;
-> +		}
-> +		cet->t_key = desc_addr_val_le32(ce, rctx->addr_total_length);
-> +	} else {
-> +		switch (algt->ce_algo_id) {
-> +		case CE_ID_HASH_MD5:
-> +			j = hash_pad(bf, 2 * bs, j, byte_count, true, bs);
-> +			break;
-> +		case CE_ID_HASH_SHA1:
-> +		case CE_ID_HASH_SHA224:
-> +		case CE_ID_HASH_SHA256:
-> +			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> +			break;
-> +		case CE_ID_HASH_SHA384:
-> +		case CE_ID_HASH_SHA512:
-> +			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> +			break;
-> +		}
-> +		if (!j) {
-> +			err = -EINVAL;
-> +			goto err_unmap_result;
-> +		}
->  
-> -	rctx->pad_len = j * 4;
-> -	rctx->addr_pad = dma_map_single(ce->dev, rctx->pad, rctx->pad_len,
-> -					DMA_TO_DEVICE);
-> -	cet->t_src[i].addr = desc_addr_val_le32(ce, rctx->addr_pad);
-> -	cet->t_src[i].len = cpu_to_le32(j);
-> -	if (dma_mapping_error(ce->dev, rctx->addr_pad)) {
-> -		dev_err(ce->dev, "DMA error on padding SG\n");
-> -		err = -EINVAL;
-> -		goto err_unmap_result;
-> +		rctx->pad_len = j * 4;
-> +		rctx->addr_pad = dma_map_single(ce->dev, rctx->pad, rctx->pad_len,
-> +						DMA_TO_DEVICE);
-> +		cet->t_src[i].addr = desc_addr_val_le32(ce, rctx->addr_pad);
-> +		cet->t_src[i].len = cpu_to_le32(j);
-> +		if (dma_mapping_error(ce->dev, rctx->addr_pad)) {
-> +			dev_err(ce->dev, "DMA error on padding SG\n");
-> +			err = -EINVAL;
-> +			goto err_unmap_result;
-> +		}
->  	}
->  
->  	if (ce->variant->hash_t_dlen_in_bits)
-> @@ -448,7 +475,12 @@ static void sun8i_ce_hash_unprepare(struct ahash_request *areq,
->  	struct sun8i_ce_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
->  	struct sun8i_ce_dev *ce = ctx->ce;
->  
-> -	dma_unmap_single(ce->dev, rctx->addr_pad, rctx->pad_len, DMA_TO_DEVICE);
-> +	if (ce->variant->hash_hardware_padding)
-> +		dma_unmap_single(ce->dev, rctx->addr_total_length, rctx->total_length_len,
-> +				DMA_TO_DEVICE);
-> +	else
-> +		dma_unmap_single(ce->dev, rctx->addr_pad, rctx->pad_len, DMA_TO_DEVICE);
-> +
->  	dma_unmap_single(ce->dev, rctx->addr_res, rctx->result_len,
->  			 DMA_FROM_DEVICE);
->  	dma_unmap_sg(ce->dev, areq->src, rctx->nr_sgs, DMA_TO_DEVICE);
 > diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-> index 468d99bf5bf6..60fdba963023 100644
+> index 468d99bf5bf6..2404f5c9b106 100644
 > --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
 > +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-> @@ -37,6 +37,7 @@
->  #define CE_ENCRYPTION		0
->  #define CE_DECRYPTION		BIT(8)
->  
-> +#define CE_COMM_HASH_LAST	BIT(15)
->  #define CE_COMM_INT		BIT(31)
->  
->  /* ce_task symmetric */
-> @@ -131,6 +132,7 @@ struct ce_clock {
+> @@ -127,10 +127,11 @@ struct ce_clock {
+>   * @op_mode:	list of supported block modes
+>   * @cipher_t_dlen_in_bytes:	Does the request size for cipher is in
+>   *				bytes or words
+> - * @hash_t_dlen_in_bytes:	Does the request size for hash is in
+> + * @hash_t_dlen_in_bits:	Does the request size for hash is in
 >   *				bits or words
 >   * @trng_t_dlen_in_bytes:	Does the request size for TRNG is in
 >   *				bytes or words
-> + * @hash_hardware_padding: Does the hardware support hash auto-padding
+> + * @needs_word_addresses:	Does the hardware use 34-bit addresses
 >   * @ce_clks:	list of clocks needed by this variant
 >   * @esr:	The type of error register
 >   * @trng:	The CE_ALG_XXX value for the TRNG
-> @@ -143,6 +145,7 @@ struct ce_variant {
->  	bool hash_t_dlen_in_bits;
->  	bool trng_t_dlen_in_bytes;
->  	bool needs_word_addresses;
-> +	bool hash_hardware_padding;
->  	struct ce_clock ce_clks[CE_MAX_CLOCKS];
->  	int esr;
->  	unsigned char trng;
-> @@ -298,20 +301,28 @@ struct sun8i_ce_hash_tfm_ctx {
->   * @nr_sgs: number of entries in the source scatterlist
->   * @result_len: result length in bytes
->   * @pad_len: padding length in bytes
-> + * @total_length_len: total length buffer size in bytes (8 or 16)
->   * @addr_res: DMA address of the result buffer, returned by dma_map_single()
->   * @addr_pad: DMA address of the padding buffer, returned by dma_map_single()
-> + * @addr_total_length: DMA address of the total length buffer, returned by dma_map_single()
->   * @result: per-request result buffer
->   * @pad: per-request padding buffer (up to 2 blocks)
-> + * @total_length: per-request message bit-length buffer for hardware padding
->   */
->  struct sun8i_ce_hash_reqctx {
->  	int flow;
->  	int nr_sgs;
->  	size_t result_len;
->  	size_t pad_len;
-> +	size_t total_length_len;
->  	dma_addr_t addr_res;
->  	dma_addr_t addr_pad;
-> +	dma_addr_t addr_total_length;
->  	u8 result[CE_MAX_HASH_DIGEST_SIZE] __aligned(CRYPTO_DMA_ALIGN);
-> -	u8 pad[2 * CE_MAX_HASH_BLOCK_SIZE];
-> +	union {
-> +		u8 pad[2 * CE_MAX_HASH_BLOCK_SIZE];
-> +		__le64 total_length[2];
-> +	} __aligned(CRYPTO_DMA_ALIGN);
->  	struct ahash_request fallback_req; // keep at the end
->  };
->  
 
 Please drop this patch. It is superseded by 
 https://lore.kernel.org/linux-sunxi/20261216-hmac-v1-0-c8228105579b@gmail.com/T/#t
