@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437840;
-	b=B7HBGR7Q6GY+8Io5TANI5P57T0w762A79/A7MCOF2iLq6krNmR4NN3SSaUM032Yq5I0F
-	 qV2mprzzLjXoLKxVdO708AQYSdKn7AKFIuIVmCpgQAJgqDhP0hfUJ/kN7GooI7KyFO09+
-	 xeqJWAJmM36nHFSmAeEjs35hLp7wv84g11IkexNsKAW7EXnAbwpPBgD1+qmjZSyqbHbyJ
-	 IM0iOoDqZskBmo1bgHIBSGcfS3PLQFGAVE+b4xLh7TAVsRPjlwgi7byW3y53BR+hGLfHp
-	 a3SIFZ814xmGMXNCf1fQC1qD3VuBa/a9XF/QxwgyyUaDOG+U9Ev5HvRgyVI/g8SoNWA==
+	t=1797462900;
+	b=YgTrq+Cz2V7zYUnI551ZHfgQvxkqJkxQP3lXCqQrpLkmm7m4vU8uCJ7TAxz/mpWh3zkC
+	 TcMgt+qhDNzzDXaLZKdi6hLR/hZmRhmBi9AmAXdS0eQJhpgThEfBPrvUGUOhYXdM76Oqf
+	 M9oBQq+8YY8Yj+Jx8WuHIa9kc/apTmn0yWZL0/nPQqd6it7OoG4vwNtFv9ZcRzipRk8Z0
+	 PCIBlmxv11d7xk3KNXHXnvIHQ8lOhJbWJfkWlBNpn5NW+TA9Jg5nazzfMedCKaxVma0TU
+	 +qIayjyveFSCnTx2nEaZ1F5d/jb2oLlvfhFa2Aq2bXA3tvxwhxl/E4orC2VaZVvKsKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437840;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=CUoX+qf7gEQL8DThkncE7OKtEi6zkrouOllV9ULSDw4=;
-	b=yTyxZvEhDPmHJwJC9onOQ7zO6XetquzCY/dp/Ax5lxo16Z2QFzcmbiDXgPqIQbwfAUQN
-	 MeDF0X7VgH8LCXeQRcimuzw5c38EfX7e0K9q4KL16+xEW8TyGlaS3yfCFhyYxOudnmn+U
-	 f0INMPPdv05Hd2UIdq5egi9cpNCcTTfOqRZGywEjFZM7nu3HN46yxCdOvrDSq+9PQwosC
-	 bIGnLNTdY3oCcH3m97HdVt9toMCSYuWbby/Mk2dPj1Edapxh+fQA+eW77juW/FIncasl5
-	 Cn6K7RHSdxqyCQRB4VADfQBlQLmgCtLFeG1Il7HS4TcKHzplx8HB8oF8eM09YoeoHvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462900;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6IwDZt4O17KHw8sC9DaSxkSAtSqoXxS+8Zdd+i0W0eU=;
+	b=VduK/PXlg3dORp5LPsgVGUhHSaIrY4IGQ/mIisJiDGQGQoMKUsjJQ6RO/yLHQppXE5XN
+	 cOozEf/bYuqiV9EAtVPQdf6J2MqYE/eupGYicL9gIeDg9B0rk2yagGTt8L90AtviHU/zQ
+	 FFS56xvwPoaCITRXW8HYIn+ZvJXQKWSBl4PhsUZqGN5ydd+ZzGaqtovrMja41ySq4kNUm
+	 EMOcjXxJgGHrNxZqxhmNFcMEwLcZ5YhotHvwTKsbJOGvM6Xz44O0KlBbGrioucdwmiquT
+	 clD6bcMXrRq/txvvMAdPiw3jMbemH0cGMTjYww1q0B/kTwLk5Q1e2Wffe96cyohGrcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkKPq7Pv;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=innora.ai;
+	spf=pass smtp.mailfrom=innora.ai;
+	dkim=pass header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=XgO7kVCv;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8E1606A320;
-	Wed, 16 Dec 2026 16:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8E1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96BB606A322
+	for <linux-kernel-mentees@lists.linux.dev>; Wed, 16 Dec 2026 23:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=innora.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=innora.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkKPq7Pv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797437840; x=1828973840;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CUoX+qf7gEQL8DThkncE7OKtEi6zkrouOllV9ULSDw4=;
-  b=OkKPq7PvJyvs0YKd1JH5P6ob843eQaQWQyddQZBNx/xxiz/V0XK6XCRf
-   uOEhzT9XoxCvBrlQn14Ngb2G0x5xqmIaAerpBZBz3x2ads+quEqM50IUT
-   pu0kFED0eHtrOoQZZkOwAHAg88ykUJbKlTfh2KsMzmR657LW+36/GUgtZ
-   7u9TEroGCJT/8WQ5dkKdbbrpKnOafJnZKgKaAOzPr0p0cGAFTAN06eYwv
-   c7uTZlqa6o8Utdw6tlt2kHe7H8Bk1nM3i9vi8Y51ngIgauyL5hLc3A6bV
-   /GTyisXTcJP1toj2rcPBPlxQajuE3JuU19VDbYzX9zCLOu/tV7XIO1jlp
-   g==;
-X-CSE-ConnectionGUID: fjqZrGueRKq5sFEZMAEtrg==
-X-CSE-MsgGUID: aZDTPCPxS4SomIAFSopY2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6553273"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6553273"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:17:19 -0800
-X-CSE-ConnectionGUID: AOgbPjpwTEu7w/dOtWE1OQ==
-X-CSE-MsgGUID: 63AwrNmlSqaRmizESUR2jQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17628843"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:17:15 -0800
-Date: Wed, 16 Dec 2026 18:17:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Feng Ning <feng@innora.ai>
-Cc: Rodrigo Gobbi <rodrigo.gobbi.7@gmail.com>, andy@kernel.org,
-	hansg@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com,
-	gregkh@linuxfoundation.org, ~lkcamp/patches@lists.sr.ht,
-	linux-kernel-mentees@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v4 0/3] staging: media: atomisp: use kvmalloc_objs() and
- drop redundant OOM messages
-Message-ID: <ayK5iUtjGJReJr2E@ashevche-desk.local>
-References: <20260714225235.47134-1-rodrigo.gobbi.7@gmail.com>
- <a848c700-f1b4-4975-8c80-27b8c81160ec@gmail.com>
- <fFOS6YphXT9R2XDv53HTfEYV5vtnDpJcxclUqfj6zTAiE3lzliiJwFvLcdzqa8Fa0hkkyo_lQPZ3Rig_d1bBLIaIXoDYI5glhBs15cjjZ_E=@innora.ai>
- <aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.com>
- <hJsjct8uKjt_k5D8QCtv-ehNFlwZBuNa6jN2XRATHaddC-8jg0knSrcF834j0vhtOAmqOhYkEADxbl8knwuk_I1bZOUcc3nR-oTLIr5L388=@innora.ai>
+	dkim=pass (2048-bit key, unprotected) header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=XgO7kVCv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=innora.ai;
+	s=protonmail3; t=1797462896; x=1797722096;
+	bh=6IwDZt4O17KHw8sC9DaSxkSAtSqoXxS+8Zdd+i0W0eU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=XgO7kVCv9M3cszf/zPLc3cskCr/aCdR9eQ2Zhq6PIKpMKQWHg7kuZXAqtySxRdlOt
+	 YpRs2cLcciUIvNGZ2OpnA0uVX5CDvcQRqWsYg/RE/BGuB49l4Gu19NPuT7fT+5m4WG
+	 hdqc37wEgkUEmeF0VhHue4ouLrfqjaSA1/vEJpkl6zex5271Ku2C1L9OwTSCSbg+tF
+	 Lm5CpgtmxqWEFgrS+DdNPzXfUMnJ9ZPg8vB/MU4M2Lsjd/9c7zknWyMqpp2OQu6I28
+	 vz6vHp6HA4YmN0wnQSmLxMl60Vd9/0SlGBwqzaqp/yHtJ8zOiDf5tJdxr6zbPIjhbe
+	 br+lyy0/8EEXw==
+Date: Wed, 16 Dec 2026 23:14:51 +0000
+To: Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
+From: Feng Ning <feng@innora.ai>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-media@vger.kernel.org, linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org, Rodrigo Gobbi <rodrigo.gobbi.7@gmail.com>, ~lkcamp/patches@lists.sr.ht, linux-kernel-mentees@lists.linux.dev
+Subject: [PATCH v5 0/3] staging: media: atomisp: use kvmalloc_objs() and drop redundant OOM messages
+Message-ID: <20261216231438.58998-1-feng@innora.ai>
+Feedback-ID: 140578448:user:proton
+X-Pm-Message-ID: a70579b03a2e16d8a91190db0b01003f5d36acb3
 X-Mailing-List: linux-kernel-mentees@lists.linux.dev
 List-Id: <linux-kernel-mentees.lists.linux.dev>
 List-Post: <mailto:linux-kernel-mentees@lists.linux.dev>
@@ -86,26 +61,75 @@ List-Unsubscribe: <mailto:linux-kernel-mentees+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-kernel-mentees+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <hJsjct8uKjt_k5D8QCtv-ehNFlwZBuNa6jN2XRATHaddC-8jg0knSrcF834j0vhtOAmqOhYkEADxbl8knwuk_I1bZOUcc3nR-oTLIr5L388=@innora.ai>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:58:02PM +0000, Feng Ning wrote:
-> On 12/7/26 20:48, Rodrigo Gobbi wrote:
-> > Please go ahead with the rebase onto the current media tree and the
-> > v5, if one is needed. I'm fine with you taking the series from here,
-> > as I'm short on time at the moment.
-> 
-> Thanks, Rodrigo. I'll take it from here. I'll check the series against
-> the current media tree and either resend it or send a v5 if it needs a
-> rebase, keeping the existing authorship and tags.
+Several allocations in the atomisp driver still size their buffers with
+open-coded multiplication, e.g. width * height * sizeof(*p). When the
+dimensions are large the product can silently wrap, causing kvmalloc()
+to allocate an undersized buffer.
 
-Thanks! Will wait for a new version.
+Convert the sites in sh_css_metrics.c and sh_css_params.c that still
+compute buffer sizes from run-time counts or dimensions this way to
+kvmalloc_objs(), using array_size() where the element count is itself
+a product. Both kvmalloc_objs() and array_size() use size_mul(), which
+saturates to SIZE_MAX on overflow, so kvmalloc() returns NULL instead
+of allocating too few bytes.
 
--- 
-With Best Regards,
-Andy Shevchenko
+This continues the work started in commit d178c7ca8fef ("staging: media:
+atomisp: use array3_size() for overflow-safe allocation"). 2/3 is my
+earlier patch [1], which Rodrigo rebased to cover only the sites that
+commit left open-coded.
+
+While here, drop the redundant IA_CSS_ERROR("out of memory") messages in
+alloc_dvs_6axis_table() (sh_css_param_dvs.c): the memory management core
+already emits a far more detailed warning on allocation failure.
+
+Rodrigo is short on time and agreed to let me take the series over [2],
+so I am reposting it on top of the current media tree. There are no code
+changes since v4, and all three patches carry Andy's Reviewed-by.
+
+Compile-tested only (no atomisp hardware available): built
+drivers/staging/media/atomisp/ under allmodconfig (x86_64 and i386 with
+gcc 14.2, x86_64 with clang 19.1), and ran W=3D1, sparse and smatch on the
+touched files before and after the series, with no new warnings.
+
+[1] https://lore.kernel.org/all/20260413112904.98864-1-feng@innora.ai/
+[2] https://lore.kernel.org/all/aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.=
+com/
+
+Changes in v5:
+- Rebased onto media-committers next (fe39b5f05004); the patches apply
+  cleanly, with no code changes.
+- Added my Signed-off-by as the submitter to all three patches. 2/3,
+  which I wrote and Rodrigo then reworked, therefore carries it twice;
+  checkpatch reports that as a duplicate signature.
+
+v4: https://lore.kernel.org/all/20260714225235.47134-1-rodrigo.gobbi.7@gmai=
+l.com/
+v3: https://lore.kernel.org/all/20260623221028.40238-1-rodrigo.gobbi.7@gmai=
+l.com/
+v2: https://lore.kernel.org/all/20260622224402.34001-1-rodrigo.gobbi.7@gmai=
+l.com/
+v1: https://lore.kernel.org/all/20260609215110.118860-1-rodrigo.gobbi.7@gma=
+il.com/
+
+Feng Ning (1):
+  staging: media: atomisp: use kvmalloc_objs() for overflow-safe
+    allocation
+
+Rodrigo Gobbi (2):
+  staging: media: atomisp: use kvmalloc_objs() in make_histogram()
+  staging: media: atomisp: drop redundant out-of-memory messages
+
+ .../media/atomisp/pci/sh_css_metrics.c        |  11 +-
+ .../media/atomisp/pci/sh_css_param_dvs.c      |   5 -
+ .../staging/media/atomisp/pci/sh_css_params.c | 101 +++++++-----------
+ 3 files changed, 41 insertions(+), 76 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+--=20
+2.55.0
 
 
